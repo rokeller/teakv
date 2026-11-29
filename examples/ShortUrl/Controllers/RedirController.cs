@@ -1,7 +1,7 @@
 using System.Diagnostics;
-using System;
 using Microsoft.AspNetCore.Mvc;
 using TeaSuite.KV;
+using System.Net;
 
 namespace ShortUrl.Controllers;
 
@@ -28,7 +28,8 @@ public class RedirController : ControllerBase
             return NotFound();
         }
 
-        logger.LogTrace("Decoded short ID '{shortId}' to {id}.", shortId, id);
+        logger.LogTrace("Decoded short ID '{shortId}' to {id}.", 
+            WebUtility.UrlEncode(shortId), id);
         Stopwatch watch = Stopwatch.StartNew();
         if (!store.TryGet(id.Value, out string? longUrl))
         {

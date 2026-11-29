@@ -1,9 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Permissions;
-using System.Text;
-using System.Threading;
+using System.Net;
 using Microsoft.AspNetCore.Mvc;
 using TeaSuite.KV;
 
@@ -86,7 +81,9 @@ public sealed class ApiController : ControllerBase
 
             logger.LogDebug(
                 "From: '{fromStr}' ({from}), To: '{toStr}' ({to}), Range: {range}.",
-                from, fromId, to, toId, range);
+                WebUtility.UrlEncode(from), fromId,
+                WebUtility.UrlEncode(to), toId,
+                range);
 
             enumerator = store.GetEnumerator(range);
         }
